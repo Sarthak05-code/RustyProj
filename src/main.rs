@@ -1,13 +1,13 @@
-use std::{fs::OpenOptions, io::Read};
+use std::fmt::Display;
 
-fn main() -> std::io::Result<()> {
-    let mut filename = OpenOptions::new().read(true).open("sql.txt")?;
-    let mut lines = String::new();
-    filename.read_to_string(&mut lines)?;
 
-    for line in lines.lines() {
-        println!("{line}");
-    }
+// 702677
+fn print_message<T: Display>(message: T) {
+    println!("{message}",);
+}
 
-    Ok(())
+fn main() {
+    print_message(12);
+    print_message("Hello , world");
+    print_message(12.56);
 }
