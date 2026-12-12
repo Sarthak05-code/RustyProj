@@ -1,80 +1,55 @@
 // 702677 -> ignore this number for now
 
-const MAX: usize = 5;
-
-struct Stack {
-    data: [i32; MAX],
-    top: usize,
+struct Auth {
+    login_sucess: bool,
+    login_fail: bool,
 }
 
-impl Stack {
+struct UserData {
+    username: String,
+    password: String,
+    confirm_password: String,
+}
+
+trait CheckCredential {
+    fn is_valid(&self) -> bool;
+}
+
+impl Auth {
+    /**
+     *  Initiate `new` where login fail and login sucess are respectively set as false and true
+     **/
     fn new() -> Self {
         Self {
-            data: [0; MAX],
-            top: 0,
+            // initiate true and false.
+            login_fail: false,
+            login_sucess: true,
         }
     }
 
-    fn push(&mut self, value: i32) {
-        if self.top == MAX {
-            println!("Stack is full.");
-            return;
+    /**
+     * Checks whether `username` matches the expected user.
+     *
+     * Returns `true` if match else `false`.
+     */
+    fn check_login(&self, username: &str) -> bool {
+        if username == "Sarthak" {
+            self.login_sucess
+        } else {
+            self.login_fail
         }
-
-        self.data[self.top] = value;
-        self.top += 1;
-
-        println!("Pushed {} into stack.", value);
     }
+}
 
-    fn pop(&mut self) -> Option<i32> {
-        if self.top == 0 {
-            println!("Stack is empty.");
-            return None;
-        }
-
-        self.top -= 1;
-
-        let value = self.data[self.top];
-
-        println!("Popped {}.", value);
-
-        Some(value)
-    }
-
-    fn peek(&self) -> Option<i32> {
-        if self.top == 0 {
-            return None;
-        }
-
-        Some(self.data[self.top - 1])
-    }
-
-    fn traverse(&self) {
-        if self.top == 0 {
-            println!("Stack is empty.");
-            return;
-        }
-
-        println!("Stack: {:?}", &self.data[..self.top]);
+impl CheckCredential for UserData {
+    fn is_valid(&self) -> bool {
+        !self.password.is_empty() && self.password == self.confirm_password
     }
 }
 
 fn main() {
-    let mut stack = Stack::new();
+    let auth = Auth::new();
+    let ans = auth.check_login("Sarthak");
 
-    stack.push(12);
-    stack.push(121);
-    stack.push(101);
-
-    stack.traverse();
-
-    stack.pop();
-
-    stack.traverse();
-
-    match stack.peek() {
-        Some(value) => println!("Top element: {}", value),
-        None => println!("Stack is empty."),
-    }
+    println!("The answer is : {ans}")
 }
