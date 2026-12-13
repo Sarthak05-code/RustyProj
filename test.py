@@ -1,32 +1,65 @@
-def synthesize(name) -> str:
-    """Checks if the name is empty or not."""
-    if name or name is not None:
-        """If not empty, we take the number of char"""
-        length = len(name)
+"""Make a stack class, make it have no limit to how much we can add."""
 
-        """If name size 8 or above, name is valid."""
-        if length >= 8:
-            return f"Name : <<{name}>> valid"
-        else:
-            return "Not valid , needs 8 characters minimum"
-    else:
-        return f"Invalid Name `{name}`"
+
+class Stack:
+    def __init__(self) -> None:
+        self.storage: list = []
+
+    def push(self, value):
+        self.storage.append(value)
+
+        print(f"{value} pushed in storage")
+
+    def pop(self):
+        if not self.storage:
+            print("Storage is empty.\n")
+            return
+
+        print(f"Popped value : {self.storage.pop()}")
+
+    def traverse(self):
+        if not self.storage:
+            print("Nothing to traverse here.\n")
+            return
+        for i in self.storage:
+            print(f"{i} ")
+        print("\n")
+
+    def peek(self):
+        if not self.storage:
+            print("The stack is empty. Nothing to print\n")
+            return
+        print(f"The value at the top is : {self.storage[-1]}")
+
+    def __str__(self) -> str:
+        return f"Stack has : {self.storage}"
+
+    def __repr__(self) -> str:
+        return f'Stack=(storage="{self.storage}")'
 
 
 def main():
-    name = input("Enter your name: ")
+    stack = Stack()
 
-    if name == "Sarthak":
-        print(f"Hello {name}")
-    else:
-        print("Hello unknown user")
-    answer = synthesize(name)
-    print(f"{answer}")
-    admin_name = "Sarthak"
+    stack.pop()
+    stack.traverse()
+    stack.peek()
+    print("Pushing some value :")
+    stack.push(10)
+    stack.push(12)
+    stack.push(14)
+    stack.push(16)
 
-    """ Checks if the user is the admin or not. """
-    if name == admin_name:
-        print(f"Hello, Master {name}")
+    stack.traverse()
+
+    stack.pop()
+
+    stack.peek()
+
+    stack.traverse()
+
+    print(stack)
+    print(repr(stack))
 
 
 if __name__ == "__main__":
